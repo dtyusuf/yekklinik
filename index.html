@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dt. Yusuf Ergun Kalaycıoğlu — Diş Hekimi Muayenehanesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ivory: #F8F4EE; --cream: #EDE7DC; --gold: #B8965A; --gold-light: #D4AE75;
+    --gold-pale: #F0E3CC; --charcoal: #1C1C1E; --deep: #111111;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--deep); color: var(--ivory); overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s,height .3s,background .3s; }
+  .cursor-ring { position: fixed; width: 38px; height: 38px; border: 1px solid rgba(184,150,90,.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .3s,height .3s; }
+
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:1000; opacity:.5; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:22px 60px; transition:background .5s,padding .4s; }
+  nav.scrolled { background:rgba(17,17,17,.93); backdrop-filter:blur(20px); padding:14px 60px; border-bottom:1px solid rgba(184,150,90,.15); }
+  .nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+  .logo-text-wrap { display:flex; flex-direction:column; gap:2px; }
+  .logo-name { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:500; letter-spacing:.1em; color:var(--ivory); line-height:1.1; white-space:nowrap; }
+  .logo-name span { color:var(--gold); }
+  .logo-title { font-size:9px; font-weight:300; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+  .nav-links { display:flex; gap:44px; list-style:none; }
+  .nav-links a { font-size:11px; font-weight:300; letter-spacing:.18em; text-transform:uppercase; color:rgba(248,244,238,.7); text-decoration:none; transition:color .3s; position:relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width .35s; }
+  .nav-links a:hover { color:var(--ivory); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-btn { font-size:10px; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(184,150,90,.5); padding:10px 24px; text-decoration:none; transition:all .35s; cursor:none; }
+  .nav-btn:hover { background:var(--gold); color:var(--deep); }
+
+  /* HERO */
+  .hero { position:relative; height:100vh; display:flex; align-items:center; overflow:hidden; background:var(--deep); }
+  .hero-bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 60% at 70% 50%,rgba(184,150,90,.07) 0%,transparent 70%), radial-gradient(ellipse 50% 80% at 20% 80%,rgba(184,150,90,.04) 0%,transparent 60%); }
+  .hero-line-deco { position:absolute; top:0; left:55%; width:1px; height:100%; background:linear-gradient(180deg,transparent,rgba(184,150,90,.2) 30%,rgba(184,150,90,.2) 70%,transparent); }
+  .hero-deco { position:absolute; right:4%; top:50%; transform:translateY(-50%); opacity:.04; pointer-events:none; }
+  .hero-content { position:relative; z-index:2; padding:0 60px; max-width:740px; }
+  .hero-eyebrow { display:flex; align-items:center; gap:16px; margin-bottom:32px; opacity:0; animation:fadeUp 1s ease .3s forwards; }
+  .hero-eyebrow span { font-size:10px; font-weight:300; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+  .eyebrow-line { width:48px; height:1px; background:var(--gold); opacity:.5; }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(52px,6.5vw,88px); font-weight:300; line-height:1.0; color:var(--ivory); opacity:0; animation:fadeUp 1s ease .5s forwards; }
+  .hero-title em { font-style:italic; color:var(--gold-light); }
+  .hero-title .outline { -webkit-text-stroke:1px rgba(248,244,238,.4); color:transparent; }
+  .hero-subtitle { font-size:13px; font-weight:300; letter-spacing:.06em; color:rgba(248,244,238,.55); line-height:1.8; max-width:460px; margin:28px 0 48px; opacity:0; animation:fadeUp 1s ease .7s forwards; }
+  .hero-actions { display:flex; align-items:center; gap:36px; opacity:0; animation:fadeUp 1s ease .9s forwards; }
+  .btn-primary { display:inline-block; font-size:10px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; background:var(--gold); color:var(--deep); padding:16px 36px; text-decoration:none; cursor:none; position:relative; overflow:hidden; transition:all .35s; }
+  .btn-primary::before { content:''; position:absolute; inset:0; background:var(--gold-light); transform:translateX(-101%); transition:transform .4s; }
+  .btn-primary:hover::before { transform:translateX(0); }
+  .btn-primary span { position:relative; z-index:1; }
+  .btn-ghost { font-size:10px; font-weight:300; letter-spacing:.2em; text-transform:uppercase; color:rgba(248,244,238,.6); text-decoration:none; display:flex; align-items:center; gap:10px; transition:color .3s; cursor:none; }
+  .btn-ghost::before { content:''; width:28px; height:1px; background:rgba(248,244,238,.4); transition:width .35s,background .35s; }
+  .btn-ghost:hover { color:var(--ivory); }
+  .btn-ghost:hover::before { width:44px; background:var(--gold); }
+  .scroll-indicator { position:absolute; bottom:40px; left:60px; display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; animation:fadeUp 1s ease 1.2s forwards; }
+  .scroll-indicator span { font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:rgba(248,244,238,.3); writing-mode:vertical-rl; }
+  .scroll-line { width:1px; height:60px; background:linear-gradient(180deg,var(--gold) 0%,transparent 100%); animation:scrollPulse 2s ease-in-out infinite; }
+
+  /* MARQUEE */
+  .marquee-section { padding:24px 0; border-top:1px solid rgba(184,150,90,.12); border-bottom:1px solid rgba(184,150,90,.12); background:rgba(184,150,90,.03); overflow:hidden; }
+  .marquee-track { display:flex; animation:marquee 20s linear infinite; white-space:nowrap; }
+  .marquee-item { font-family:'Cormorant Garamond',serif; font-size:13px; font-weight:300; letter-spacing:.25em; color:rgba(184,150,90,.5); padding:0 40px; flex-shrink:0; }
+  .marquee-dot { color:var(--gold); opacity:.8; }
+
+  /* SECTION */
+  .section-label { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .section-label span { font-size:9px; font-weight:400; letter-spacing:.35em; text-transform:uppercase; color:var(--gold); }
+  .section-label::after { content:''; flex:1; max-width:48px; height:1px; background:rgba(184,150,90,.4); }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,4.5vw,62px); font-weight:300; line-height:1.1; }
+
+  /* SERVICES */
+  .services { padding:120px 60px; background:var(--deep); }
+  .services-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:80px; align-items:end; }
+  .services-desc { font-size:13px; font-weight:300; color:rgba(248,244,238,.5); line-height:1.9; letter-spacing:.04em; }
+  .services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; }
+  .service-card { position:relative; padding:48px 40px; background:rgba(255,255,255,.02); border:1px solid rgba(184,150,90,.08); overflow:hidden; transition:border-color .4s,background .4s; cursor:none; }
+  .service-card::before { content:''; position:absolute; bottom:0; left:0; width:100%; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); transform:scaleX(0); transform-origin:left; transition:transform .5s; }
+  .service-card:hover { border-color:rgba(184,150,90,.25); background:rgba(184,150,90,.04); }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-number { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; letter-spacing:.25em; color:var(--gold); opacity:.7; margin-bottom:28px; }
+  .service-icon { width:44px; height:44px; margin-bottom:24px; opacity:.8; }
+  .service-name { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:var(--ivory); margin-bottom:14px; line-height:1.2; }
+  .service-desc { font-size:12px; font-weight:300; line-height:1.8; color:rgba(248,244,238,.45); letter-spacing:.04em; }
+  .service-arrow { position:absolute; bottom:40px; right:40px; width:28px; height:28px; border:1px solid rgba(184,150,90,.3); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .3s; opacity:0; transform:translateY(6px); }
+  .service-card:hover .service-arrow { opacity:1; transform:translateY(0); border-color:var(--gold); }
+
+  /* STATS */
+  .stats-band { padding:80px 60px; background:linear-gradient(135deg,rgba(184,150,90,.08) 0%,rgba(184,150,90,.03) 100%); border-top:1px solid rgba(184,150,90,.1); border-bottom:1px solid rgba(184,150,90,.1); }
+  .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; text-align:center; }
+  .stat-number { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:300; color:var(--gold-light); line-height:1; margin-bottom:10px; }
+  .stat-number sup { font-size:24px; vertical-align:super; opacity:.7; }
+  .stat-label { font-size:10px; font-weight:300; letter-spacing:.25em; text-transform:uppercase; color:rgba(248,244,238,.4); }
+
+  /* CONTACT */
+  .contact { padding:120px 60px; background:var(--charcoal); position:relative; overflow:hidden; }
+  .contact::before { content:''; position:absolute; top:-200px; right:-200px; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(184,150,90,.06) 0%,transparent 70%); pointer-events:none; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+  .contact-tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,4vw,54px); font-weight:300; line-height:1.15; color:var(--ivory); margin:28px 0 40px; }
+  .contact-tagline em { font-style:italic; color:var(--gold-light); }
+  .contact-details { display:flex; flex-direction:column; gap:0; margin-top:48px; }
+  .contact-item { display:flex; align-items:flex-start; gap:20px; padding:20px 0; border-bottom:1px solid rgba(184,150,90,.1); }
+  .contact-item:last-child { border-bottom:none; }
+  .contact-icon-wrap { width:36px; height:36px; border:1px solid rgba(184,150,90,.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+  .contact-item-label { font-size:9px; font-weight:400; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .contact-item-value { font-size:14px; font-weight:300; color:rgba(248,244,238,.75); letter-spacing:.04em; line-height:1.6; }
+
+  /* FORM */
+  .form-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:var(--ivory); margin-bottom:36px; padding-bottom:20px; border-bottom:1px solid rgba(184,150,90,.15); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; }
+  .form-group { position:relative; border-bottom:1px solid rgba(184,150,90,.12); border-right:1px solid rgba(184,150,90,.06); }
+  .form-group.last-in-row, .form-group.full { border-right:none; }
+  .form-group.full { grid-column:1/-1; }
+  .form-group label { display:block; font-size:9px; font-weight:400; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); padding:18px 20px 0; transition:color .3s; }
+  .form-group input, .form-group textarea, .form-group select { display:block; width:100%; background:transparent; border:none; outline:none; font-family:'Jost',sans-serif; font-size:13px; font-weight:300; color:var(--ivory); padding:8px 20px 16px; letter-spacing:.04em; cursor:none; }
+  .form-group select option { background:var(--charcoal); }
+  .form-group textarea { height:100px; resize:none; }
+  .form-group::after { content:''; position:absolute; bottom:-1px; left:0; width:0; height:2px; background:var(--gold); transition:width .4s; }
+  .form-group:focus-within::after { width:100%; }
+  .form-group:focus-within label { color:var(--gold-light); }
+  .form-submit { padding:20px; border-top:1px solid rgba(184,150,90,.12); }
+  .form-submit button { width:100%; padding:16px; background:transparent; border:1px solid rgba(184,150,90,.4); color:var(--gold); font-family:'Jost',sans-serif; font-size:10px; font-weight:400; letter-spacing:.28em; text-transform:uppercase; cursor:none; transition:all .4s; position:relative; overflow:hidden; }
+  .form-submit button::before { content:''; position:absolute; inset:0; background:var(--gold); transform:translateY(101%); transition:transform .4s; }
+  .form-submit button span { position:relative; z-index:1; transition:color .4s; }
+  .form-submit button:hover::before { transform:translateY(0); }
+  .form-submit button:hover span { color:var(--deep); }
+
+  /* FOOTER */
+  footer { padding:44px 60px; background:var(--deep); border-top:1px solid rgba(184,150,90,.1); display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .footer-brand { display:flex; align-items:center; gap:12px; }
+  .footer-name { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:300; letter-spacing:.1em; color:var(--ivory); }
+  .footer-name span { color:var(--gold); }
+  .footer-copy { font-size:10px; font-weight:300; letter-spacing:.12em; color:rgba(248,244,238,.3); text-align:center; }
+  .footer-links { display:flex; gap:28px; }
+  .footer-links a { font-size:9px; font-weight:300; letter-spacing:.2em; text-transform:uppercase; color:rgba(248,244,238,.35); text-decoration:none; transition:color .3s; cursor:none; }
+  .footer-links a:hover { color:var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity .9s ease,transform .9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1{transition-delay:.1s} .reveal-delay-2{transition-delay:.2s}
+  .reveal-delay-3{transition-delay:.3s} .reveal-delay-4{transition-delay:.4s} .reveal-delay-5{transition-delay:.5s}
+
+  @media(max-width:900px){
+    nav{padding:18px 24px} nav.scrolled{padding:12px 24px}
+    .nav-links,.nav-btn{display:none}
+    .logo-name{font-size:11px}
+    .hero-content{padding:0 24px}
+    .services{padding:80px 24px}
+    .services-header{grid-template-columns:1fr}
+    .services-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-band{padding:60px 24px}
+    .contact{padding:80px 24px}
+    .contact-grid{grid-template-columns:1fr;gap:60px}
+    footer{padding:36px 24px;flex-direction:column;text-align:center}
+    .scroll-indicator{left:24px}
+    .form-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 52 52" fill="none" width="52" height="52">
+      <rect x="7.5" y="7.5" width="37" height="37" rx="2" transform="rotate(45 26 26)" stroke="#B8965A" stroke-width="0.9"/>
+      <path d="M20 20C20 17 22 15 26 15C30 15 32 17 32 20C32 22.5 30.5 25 29.5 27C28.8 28.5 28.2 31 27.2 32C26.8 32.5 26.4 33 26 33C25.6 33 25.2 32.5 24.8 32C23.8 31 23.2 28.5 22.5 27C21.5 25 20 22.5 20 20Z" stroke="#B8965A" stroke-width="1.15" fill="rgba(184,150,90,0.09)"/>
+      <path d="M23.5 32.5L22.8 37" stroke="#B8965A" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M28.5 32.5L29.2 37" stroke="#B8965A" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M22 20.5Q26 23.5 30 20.5" stroke="rgba(184,150,90,0.45)" stroke-width="0.7" fill="none"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <div class="logo-name">Dt. Yusuf Ergun <span>Kalaycıoğlu</span></div>
+      <div class="logo-title">Diş Hekimi Muayenehanesi — Yıldırım / Bursa</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+    <li><a href="#iletisim">Randevu</a></li>
+  </ul>
+  <a href="#iletisim" class="nav-btn">Randevu Al</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line-deco"></div>
+  <!-- Big decorative tooth -->
+  <div class="hero-deco">
+    <svg viewBox="0 0 360 360" fill="none" width="500" height="500">
+      <rect x="20" y="20" width="320" height="320" rx="10" transform="rotate(45 180 180)" stroke="white" stroke-width="0.8"/>
+      <path d="M130 145C130 115 148 96 180 96C212 96 230 115 230 145C230 165 220 188 212 205C205 218 200 240 190 252C186 257 183 262 180 262C177 262 174 257 170 252C160 240 155 218 148 205C140 188 130 165 130 145Z" stroke="white" stroke-width="5" fill="none"/>
+      <path d="M150 150Q180 175 210 150" stroke="white" stroke-width="3.5" fill="none"/>
+      <path d="M168 252L162 295" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <path d="M192 252L198 295" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Diş Hekimi Muayenehanesi — Yıldırım / Bursa</span>
+    </div>
+    <h1 class="hero-title">
+      Gülüşünüzde<br>
+      <em>Mükemmellik</em><br>
+      <span class="outline">Sanatı</span>
+    </h1>
+    <p class="hero-subtitle">
+      25 yılı aşkın deneyim ve kişisel ilginin buluştuğu muayenehanemde, her tedavi özenle planlanır ve güvenle uygulanır.
+    </p>
+    <div class="hero-actions">
+      <a href="#iletisim" class="btn-primary"><span>Randevu Al</span></a>
+      <a href="#hizmetler" class="btn-ghost">Hizmetleri İncele</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Keşfet</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">İmplant Tedavisi <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Estetik Diş Hekimliği <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Porselen Kaplama <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Diş Beyazlatma <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Ağız Cerrahisi <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Periodontoloji <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">İmplant Tedavisi <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Estetik Diş Hekimliği <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Porselen Kaplama <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Diş Beyazlatma <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Ağız Cerrahisi <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Periodontoloji <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="hizmetler">
+  <div class="services-header">
+    <div>
+      <div class="section-label reveal"><span>Hizmetlerimiz</span></div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--ivory)">
+        Her Gülüş İçin<br><em style="font-style:italic;color:var(--gold-light)">Özel Çözüm</em>
+      </h2>
+    </div>
+    <p class="services-desc reveal reveal-delay-2">
+      25 yılı aşkın klinik deneyimim ve son teknoloji ekipmanlarımla ağız ve diş sağlığınızı en üst düzeyde koruyorum. Her tedavi sürecinizde yanınızda bizzat ben oluyorum.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="20" stroke="rgba(184,150,90,0.5)" stroke-width="1"/>
+        <path d="M14 18C14 14 18 10 22 10C26 10 30 14 30 18C30 22 28 26 26 30C25 32 24 34 22 34C20 34 19 32 18 30C16 26 14 22 14 18Z" stroke="rgba(184,150,90,0.8)" stroke-width="1.2" fill="none"/>
+        <circle cx="22" cy="18" r="3" fill="rgba(184,150,90,0.4)"/>
+      </svg>
+      <h3 class="service-name">İmplant<br>Tedavisi</h3>
+      <p class="service-desc">Titanyum implantlarla eksik dişlerinizi kalıcı ve doğal görünümlü olarak yeniden kazanın.</p>
+      <div class="service-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="rgba(184,150,90,0.8)" stroke-width="1"/></svg></div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="8" y="16" width="28" height="16" rx="2" stroke="rgba(184,150,90,0.5)" stroke-width="1"/>
+        <path d="M14 16V13C14 10.8 15.8 9 18 9H26C28.2 9 30 10.8 30 13V16" stroke="rgba(184,150,90,0.8)" stroke-width="1.2"/>
+        <line x1="8" y1="24" x2="36" y2="24" stroke="rgba(184,150,90,0.4)" stroke-width="1"/>
+        <circle cx="22" cy="28" r="2" fill="rgba(184,150,90,0.4)"/>
+      </svg>
+      <h3 class="service-name">Estetik<br>Diş Hekimliği</h3>
+      <p class="service-desc">Porselen kaplama, veneer ve kompozit restorasyonlarla hayalinizdeki gülüşe kavuşun.</p>
+      <div class="service-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="rgba(184,150,90,0.8)" stroke-width="1"/></svg></div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <path d="M12 22C12 22 15 16 22 16C29 16 32 22 32 22C32 22 29 28 22 28C15 28 12 22 12 22Z" stroke="rgba(184,150,90,0.8)" stroke-width="1.2" fill="none"/>
+        <circle cx="22" cy="22" r="4" fill="rgba(184,150,90,0.3)" stroke="rgba(184,150,90,0.6)" stroke-width="1"/>
+        <path d="M16 13L28 13" stroke="rgba(184,150,90,0.35)" stroke-width="1" stroke-linecap="round"/>
+        <path d="M14 31L30 31" stroke="rgba(184,150,90,0.35)" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-name">Diş<br>Beyazlatma</h3>
+      <p class="service-desc">Klinik beyazlatma yöntemleriyle dişlerinizi birkaç tonda aydınlatın, ışıltılı gülüşünüzü keşfedin.</p>
+      <div class="service-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="rgba(184,150,90,0.8)" stroke-width="1"/></svg></div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="10" y="12" width="24" height="20" rx="2" stroke="rgba(184,150,90,0.5)" stroke-width="1"/>
+        <path d="M16 20H28M16 24H24" stroke="rgba(184,150,90,0.8)" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="30" cy="14" r="5" fill="rgba(184,150,90,0.15)" stroke="rgba(184,150,90,0.5)" stroke-width="1"/>
+        <path d="M28 14H30V12" stroke="rgba(184,150,90,0.8)" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-name">Periodontoloji<br>& Diş Eti</h3>
+      <p class="service-desc">Diş eti hastalıklarının teşhis ve tedavisinde uzman yaklaşım ile uzun vadeli ağız sağlığı.</p>
+      <div class="service-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="rgba(184,150,90,0.8)" stroke-width="1"/></svg></div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-number">05</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="14" r="7" stroke="rgba(184,150,90,0.8)" stroke-width="1.2"/>
+        <path d="M12 38C12 31 16 27 22 25C28 27 32 31 32 38" stroke="rgba(184,150,90,0.5)" stroke-width="1"/>
+        <path d="M19 14C19 12.3 20.3 11 22 11" stroke="rgba(184,150,90,0.5)" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-name">Genel Diş<br>Hekimliği</h3>
+      <p class="service-desc">Dolgu, kanal, çekim ve rutin kontrolden kapsamlı ağız bakımına kadar tüm ihtiyaçlarınız için.</p>
+      <div class="service-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="rgba(184,150,90,0.8)" stroke-width="1"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPLANT SHOWCASE -->
+<section style="background:var(--charcoal);padding:100px 60px;border-top:1px solid rgba(184,150,90,0.1)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+    <div class="reveal">
+      <div class="section-label"><span>İmplant Tedavisi</span></div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,54px);font-weight:300;line-height:1.1;color:var(--ivory);margin:20px 0 28px">
+        Eksik Dişin<br><em style="font-style:italic;color:var(--gold-light)">Kalıcı Çözümü</em>
+      </h2>
+      <p style="font-size:13px;font-weight:300;color:rgba(248,244,238,0.5);line-height:1.9;letter-spacing:0.04em;margin-bottom:36px">
+        Titanyum implantlar, kaybettiğiniz dişin kökünü biyolojik olarak yeniden oluşturur. Kemikle kaynaşan bu sistem sayesinde doğal dişinizden hiçbir farkı olmayan, ömür boyu sürebilen estetik bir çözüme kavuşursunuz.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0"></div>
+          <span style="font-size:12px;font-weight:300;color:rgba(248,244,238,0.6);letter-spacing:0.05em">Tek seans yerleştirme imkânı</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0"></div>
+          <span style="font-size:12px;font-weight:300;color:rgba(248,244,238,0.6);letter-spacing:0.05em">Komşu dişlere zarar vermez</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0"></div>
+          <span style="font-size:12px;font-weight:300;color:rgba(248,244,238,0.6);letter-spacing:0.05em">%98 üzeri başarı oranı</span>
+        </div>
+      </div>
+      <a href="#iletisim" class="btn-primary"><span>Ücretsiz Konsültasyon</span></a>
+    </div>
+    <div class="reveal reveal-delay-2" style="position:relative">
+      <!-- Decorative frame -->
+      <div style="position:absolute;inset:-16px;border:1px solid rgba(184,150,90,0.15);pointer-events:none;z-index:0"></div>
+      <div style="position:absolute;top:16px;right:-16px;width:1px;height:60%;background:linear-gradient(180deg,var(--gold),transparent);opacity:0.3"></div>
+      <!-- Implant illustration SVG -->
+      <div style="position:relative;z-index:1;background:rgba(184,150,90,0.04);border:1px solid rgba(184,150,90,0.1);padding:40px;display:flex;flex-direction:column;align-items:center;gap:0">
+        <svg viewBox="0 0 280 380" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:280px">
+          <!-- Bone cross section background -->
+          <rect x="30" y="200" width="220" height="160" rx="8" fill="rgba(184,150,90,0.06)" stroke="rgba(184,150,90,0.15)" stroke-width="1"/>
+          <!-- Bone texture lines -->
+          <path d="M50 230 Q90 220 130 235 Q170 250 220 240" stroke="rgba(184,150,90,0.12)" stroke-width="1" fill="none"/>
+          <path d="M50 260 Q100 250 150 265 Q190 278 230 268" stroke="rgba(184,150,90,0.12)" stroke-width="1" fill="none"/>
+          <path d="M50 295 Q85 285 130 300 Q175 315 230 305" stroke="rgba(184,150,90,0.12)" stroke-width="1" fill="none"/>
+          <!-- Gum line -->
+          <path d="M20 200 Q80 188 140 192 Q200 196 260 200" stroke="rgba(184,150,90,0.35)" stroke-width="1.5" fill="none"/>
+          <rect x="20" y="150" width="240" height="52" rx="4" fill="rgba(184,150,90,0.07)" stroke="rgba(184,150,90,0.12)" stroke-width="1"/>
+          <!-- Gum label -->
+          <text x="248" y="178" font-family="Jost,sans-serif" font-size="9" fill="rgba(184,150,90,0.5)" letter-spacing="1" text-anchor="end">DİŞ ETİ</text>
+          <!-- Implant screw body -->
+          <rect x="120" y="195" width="40" height="110" rx="4" fill="rgba(184,150,90,0.15)" stroke="#B8965A" stroke-width="1.2"/>
+          <!-- Screw threads -->
+          <line x1="120" y1="215" x2="160" y2="215" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="225" x2="160" y2="225" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="235" x2="160" y2="235" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="245" x2="160" y2="245" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="255" x2="160" y2="255" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="265" x2="160" y2="265" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="275" x2="160" y2="275" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="120" y1="285" x2="160" y2="285" stroke="#B8965A" stroke-width="0.7" opacity="0.6"/>
+          <!-- Abutment -->
+          <rect x="124" y="165" width="32" height="32" rx="3" fill="rgba(184,150,90,0.2)" stroke="#B8965A" stroke-width="1.2"/>
+          <!-- Crown (tooth cap) -->
+          <path d="M100 80 C100 55 115 40 140 40 C165 40 180 55 180 80 C180 100 170 120 162 132 C158 138 155 148 152 155 C150 158 147 162 140 162 C133 162 130 158 128 155 C125 148 122 138 118 132 C110 120 100 100 100 80Z" fill="rgba(184,150,90,0.18)" stroke="#B8965A" stroke-width="1.3"/>
+          <!-- Crown cusps detail -->
+          <path d="M115 85 Q125 95 135 85 Q140 80 145 85 Q155 95 165 85" stroke="rgba(184,150,90,0.5)" stroke-width="0.9" fill="none"/>
+          <!-- Crown shine -->
+          <path d="M115 72 Q128 65 140 68" stroke="rgba(248,244,238,0.25)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Labels -->
+          <line x1="180" y1="100" x2="220" y2="85" stroke="rgba(184,150,90,0.3)" stroke-width="0.7"/>
+          <text x="222" y="88" font-family="Jost,sans-serif" font-size="9" fill="rgba(184,150,90,0.55)" letter-spacing="1">KRON</text>
+          <line x1="160" y1="180" x2="220" y2="178" stroke="rgba(184,150,90,0.3)" stroke-width="0.7"/>
+          <text x="222" y="181" font-family="Jost,sans-serif" font-size="9" fill="rgba(184,150,90,0.55)" letter-spacing="1">ABATMAN</text>
+          <line x1="160" y1="250" x2="220" y2="245" stroke="rgba(184,150,90,0.3)" stroke-width="0.7"/>
+          <text x="222" y="248" font-family="Jost,sans-serif" font-size="9" fill="rgba(184,150,90,0.55)" letter-spacing="1">İMPLANT</text>
+          <!-- Osseointegration dots -->
+          <circle cx="120" cy="230" r="3" fill="rgba(184,150,90,0.3)"/>
+          <circle cx="160" cy="248" r="2.5" fill="rgba(184,150,90,0.25)"/>
+          <circle cx="120" cy="268" r="3" fill="rgba(184,150,90,0.3)"/>
+          <circle cx="160" cy="285" r="2.5" fill="rgba(184,150,90,0.25)"/>
+        </svg>
+        <p style="font-size:9px;font-weight:300;letter-spacing:0.25em;text-transform:uppercase;color:rgba(184,150,90,0.45);text-align:center;margin-top:16px">İmplant Anatomisi — Şematik Görünüm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="reveal">
+      <div class="stat-number">25<sup>+</sup></div>
+      <div class="stat-label">Yıllık Deneyim</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stat-number">10K<sup>+</sup></div>
+      <div class="stat-label">Mutlu Hasta</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="iletisim">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label reveal"><span>İletişim</span></div>
+      <h2 class="contact-tagline reveal reveal-delay-1">
+        Yeni Gülüşünüze<br><em>İlk Adımı</em><br>Atın
+      </h2>
+      <div class="contact-details">
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-icon-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1C4.8 1 3 2.8 3 5C3 8 7 13 7 13C7 13 11 8 11 5C11 2.8 9.2 1 7 1Z" stroke="rgba(184,150,90,0.8)" stroke-width="1"/>
+              <circle cx="7" cy="5" r="1.5" fill="rgba(184,150,90,0.6)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Adres</div>
+            <div class="contact-item-value">Siteler Mah. Kanuni Cad. No:74/A<br>Yıldırım / Bursa</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-icon-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 2H5L6.5 5.5L5 6.5C5.8 8.2 5.8 8.2 7.5 9L8.5 7.5L12 9V12C12 12 10 13 7 10C4 7 2 5 2 2Z" stroke="rgba(184,150,90,0.8)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Telefon</div>
+            <div class="contact-item-value">+90 (532) 344 72 99</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-4">
+          <div class="contact-icon-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="3" width="12" height="8" rx="1" stroke="rgba(184,150,90,0.8)" stroke-width="1"/>
+              <path d="M1 4L7 8L13 4" stroke="rgba(184,150,90,0.6)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">E-posta</div>
+            <div class="contact-item-value">dtyusuf@yahoo.com</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-5">
+          <div class="contact-icon-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="rgba(184,150,90,0.8)" stroke-width="1"/>
+              <path d="M7 4V7.5L9 9" stroke="rgba(184,150,90,0.6)" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Çalışma Saatleri</div>
+            <div class="contact-item-value">Pazartesi – Cumartesi<br>09:00 – 19:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="form-title">Randevu Talep Formu</div>
+      <div style="border:1px solid rgba(184,150,90,0.12)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ad</label>
+            <input type="text" placeholder="Adınız">
+          </div>
+          <div class="form-group last-in-row">
+            <label>Soyad</label>
+            <input type="text" placeholder="Soyadınız">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" placeholder="+90 ___">
+          </div>
+          <div class="form-group last-in-row">
+            <label>E-posta</label>
+            <input type="email" placeholder="ornek@mail.com">
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Hizmet</label>
+          <select>
+            <option value="" disabled selected>Seçiniz...</option>
+            <option>İmplant Tedavisi</option>
+            <option>Estetik Diş Hekimliği</option>
+            <option>Diş Beyazlatma</option>
+            <option>Periodontoloji & Diş Eti</option>
+            <option>Genel Diş Hekimliği</option>
+          </select>
+        </div>
+        <div class="form-group full" style="border-bottom:none">
+          <label>Notunuz</label>
+          <textarea placeholder="Şikayetiniz veya özel talebiniz..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="button" id="sendBtn"><span>Randevu Talep Et</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+      <rect x="5.5" y="5.5" width="29" height="29" rx="2" transform="rotate(45 20 20)" stroke="#B8965A" stroke-width="0.9"/>
+      <path d="M14 15C14 12.5 16 11 20 11C24 11 26 12.5 26 15C26 17 24.8 19.5 24 21C23.3 22.3 22.8 24.5 22 25.5C21.6 26 21.3 26.5 20 26.5C18.7 26.5 18.4 26 18 25.5C17.2 24.5 16.7 22.3 16 21C15.2 19.5 14 17 14 15Z" stroke="#B8965A" stroke-width="1.1" fill="rgba(184,150,90,0.09)"/>
+      <path d="M17.5 25.8L17 29" stroke="#B8965A" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M22.5 25.8L23 29" stroke="#B8965A" stroke-width="0.85" stroke-linecap="round"/>
+    </svg>
+    <div class="footer-name">Dt. Yusuf Ergun <span>Kalaycıoğlu</span></div>
+  </div>
+  <div class="footer-copy">© 2025 Dt. Y. E. Kalaycıoğlu Muayenehanesi · Tüm hakları saklıdır.</div>
+  <div class="footer-links">
+    <a href="#">Gizlilik</a>
+    <a href="#">KVKK</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.service-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';cursor.style.background='rgba(184,150,90,.5)';ring.style.width='56px';ring.style.height='56px';});
+    el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';cursor.style.background='var(--gold)';ring.style.width='38px';ring.style.height='38px';});
+  });
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.12});
+  reveals.forEach(r=>obs.observe(r));
+
+  // Mailto form submit
+  document.getElementById('sendBtn').addEventListener('click',()=>{
+    const ad    = document.querySelector('input[placeholder="Adınız"]')?.value||'';
+    const soyad = document.querySelector('input[placeholder="Soyadınız"]')?.value||'';
+    const tel   = document.querySelector('input[type="tel"]')?.value||'';
+    const email = document.querySelector('input[type="email"]')?.value||'';
+    const hizmet= document.querySelector('select')?.value||'';
+    const not_  = document.querySelector('textarea')?.value||'';
+    const body  = `Ad Soyad: ${ad} ${soyad}%0ATelefon: ${tel}%0AE-posta: ${email}%0AHizmet: ${hizmet}%0ANot: ${not_}`;
+    window.location.href = `mailto:dtyusuf@yahoo.com?subject=Randevu Talebi – ${ad} ${soyad}&body=${body}`;
+  });
+</script>
+</body>
+</html>
